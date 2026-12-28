@@ -205,12 +205,9 @@ h1,h2,h3,p{margin-top:0}
 @media(prefers-reduced-motion:no-preference){
   .entry{
     animation:unfold 440ms cubic-bezier(.2,.75,.25,1) backwards;
-    animation-delay:min(650ms,calc(80ms + var(--column)*52ms + var(--row)*235ms));
+    animation-delay:var(--reveal-delay,60ms);
   }
   .entry:focus-visible{animation:none}
-}
-@media(max-width:780px){
-  .entry{animation-delay:min(450ms,calc(var(--column)*110ms + var(--row)*55ms))}
 }
 .case-page{background:#faf9f5;min-height:80vh;outline:none;overflow-wrap:anywhere;word-break:keep-all}
 .case-inner{max-width:1080px;padding-block:42px 86px}
@@ -311,27 +308,27 @@ XR 사용자 경험 설계</h2>
         <section class="section" id="work"><div class="wrap">
           <div class="section-head"><h2>프로젝트 및 대외활동</h2></div>
           <div class="grid">
-      <section class="field" style="--column:0"><h3>반도체</h3><a class="entry" href="#/work/packaging" style="--row:0">
+      <section class="field"><h3>반도체</h3><a class="entry" href="#/work/packaging">
         <strong>한밭대학교 반도체 후공정 부트캠프</strong><time>2026.07</time>
-      </a><a class="entry" href="#/work/ai-workshop" style="--row:1">
+      </a><a class="entry" href="#/work/ai-workshop">
         <strong>반도체공학회 SW 워크숍</strong><time>2026.06</time>
       </a></section>
-      <section class="field" style="--column:1"><h3>AI(인공지능)</h3><a class="entry" href="#/work/cnn-xr" style="--row:0">
+      <section class="field"><h3>AI(인공지능)</h3><a class="entry" href="#/work/cnn-xr">
         <strong>케디헌 · CNN XR 학습 콘텐츠</strong><time>2026.11</time>
-      </a><a class="entry" href="#/work/gadurisem" style="--row:1">
+      </a><a class="entry" href="#/work/gadurisem">
         <strong>가두리셈</strong><time>2026.11</time>
       </a></section>
-      <section class="field" style="--column:2"><h3>기획,커뮤니케이션</h3><a class="entry" href="#/work/startup-night" style="--row:0">
+      <section class="field"><h3>기획,커뮤니케이션</h3><a class="entry" href="#/work/startup-night">
         <strong>GIST 스타트업 나이트</strong><time>2026.08–11</time>
-      </a><a class="entry" href="#/work/jjunoo" style="--row:1">
+      </a><a class="entry" href="#/work/jjunoo">
         <strong>@jjunoo.zip</strong><time>2026</time>
       </a></section>
-      <section class="field" style="--column:3"><h3>예술</h3><a class="entry" href="#/work/onne" style="--row:0">
+      <section class="field"><h3>예술</h3><a class="entry" href="#/work/onne">
         <strong>온느뮤지엄 서포터즈</strong><time>2026.12–2027.01</time>
-      </a><a class="entry" href="#/work/huntopia" style="--row:1">
+      </a><a class="entry" href="#/work/huntopia">
         <strong>마이아트뮤지엄 원그로브점 서포터즈</strong><time>2026.12–2027.02</time>
       </a></section>
-      <section class="field" style="--column:4"><h3>기타</h3><a class="entry" href="#/work/mentoring" style="--row:0">
+      <section class="field"><h3>기타</h3><a class="entry" href="#/work/mentoring">
         <strong>선배와 함께하는 진로·진학 멘토링</strong><time>2026</time>
       </a></section></div>
         </div></section>
@@ -470,6 +467,18 @@ UI/UX 팀장으로 전체 체험 흐름을 설계하고, 공간 이동과 학습
       for (const page of cases) page.hidden = page !== active;
       pages.forEach((page,i) => { page.hidden = i !== index; });
       home.hidden = pager.hidden = Boolean(active);
+      const visiblePage = pages[index];
+      if (visiblePage?.id === "work" && index !== previous && !motion.matches) {
+        const cards = Array.from(visiblePage.querySelectorAll(".entry"), card => ({
+          card,
+          top: Math.round(card.getBoundingClientRect().top)
+        }));
+        const rows = Array.from(new Set(cards.map(({top}) => top))).sort((a, b) => a - b);
+        const rowDelay = Math.min(200, 800 / Math.max(1, rows.length - 1));
+        for (const {card, top} of cards) {
+          card.style.setProperty("--reveal-delay", (60 + rows.indexOf(top) * rowDelay) + "ms");
+        }
+      }
       footer.hidden = routes[index] !== "#about";
       document.title = active ? active.querySelector("h1").textContent + " | " + title : title;
       root.querySelectorAll(".site-head a").forEach(link=>{
