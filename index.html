@@ -37,11 +37,11 @@ img{display:block;width:100%;height:auto}
 .home>.section{padding-block:clamp(24px,5vh,64px)}
 .pager{position:sticky;bottom:0;z-index:2;background:#111925;color:#e8d5af;border-top:1px solid #ffffff26}
 .pager .wrap{height:63px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
-.pager button{background:transparent;color:inherit;border:0;padding:10px 0;font-size:.9rem;font-weight:600;justify-self:start}
+.pager button{background:transparent;color:inherit;border:0;padding:8px 0;font-size:clamp(1.06rem,1.55vw,1.35rem);font-weight:700;justify-self:start}
 .pager .forward{justify-self:end}
 .pager button:disabled{visibility:hidden}
 .pager button:hover{text-decoration:underline;text-underline-offset:5px}
-.pager output{font:normal .85rem var(--mono);letter-spacing:.13em}
+.pager output{font:600 clamp(1rem,1.4vw,1.25rem)/1.4 var(--mono);letter-spacing:.1em}
 body:has(.cover:not([hidden])){background:#111925}
 .home .hero{padding-block:clamp(20px,4vh,54px);row-gap:clamp(12px,4vh,58px)}
 .home .carousel{width:min(100%,clamp(254px,45%,314px))}
@@ -156,7 +156,7 @@ h1,h2,h3,p{margin-top:0}
 @media(max-width:780px){
   .milestones{grid-row:2}
 }
-#work{background:#faf9f5}
+#work{background:#111925;color:#fcfaf5;border-top:0;align-items:start}
 #about{background:var(--paper)}
 .section{padding:54px 0 68px;border-top:1px solid var(--rule);scroll-margin-top:20px}
 .section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:25px}
@@ -173,27 +173,42 @@ h1,h2,h3,p{margin-top:0}
   margin:8px 0 16px;
   border-left:2px solid #b09261;
   padding-left:10px;
-  color:#172e4a;
+  color:#e8d5af;
   font-size:1.04rem;
   line-height:1.25;
   letter-spacing:-.04em;
 }
 .entry{
-  background:#fffefa;
-  border:1px solid var(--rule);
-  padding:17px 14px;
+  background:#faf8f3;
+  color:var(--ink);
+  border:1px solid #eee9de;
+  border-radius:10px;
+  padding:17px 18px;
   min-height:106px;
   display:grid;
-  grid-template-columns:minmax(0,1fr) 16px;
+  grid-template-columns:minmax(0,1fr);
   gap:7px;
   align-content:center;
   transition:background .2s,border-color .2s;
 }
 .entry + .entry{margin-top:12px}
-.entry:hover{background:#f4eee2;border-color:#b5996d;text-decoration:none}
+.entry:hover,.entry:focus-visible{background:#f2e5cb;border-color:#ddc395;text-decoration:none}
 .entry strong{font-size:.92rem;letter-spacing:-.035em;line-height:1.55}
 .entry time{grid-column:1;font:normal .78rem/1.4 var(--mono);color:var(--muted)}
-.entry span{grid-column:2;grid-row:1/3;align-self:center;color:var(--accent)}
+@keyframes unfold{
+  from{opacity:0;transform:translateY(-18px);clip-path:inset(0 0 100% 0 round 10px)}
+  to{opacity:1;transform:translateY(0);clip-path:inset(0 0 0 0 round 10px)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .entry{
+    animation:unfold 440ms cubic-bezier(.2,.75,.25,1) backwards;
+    animation-delay:min(650ms,calc(80ms + var(--column)*52ms + var(--row)*235ms));
+  }
+  .entry:focus-visible{animation:none}
+}
+@media(max-width:780px){
+  .entry{animation-delay:min(450ms,calc(var(--column)*110ms + var(--row)*55ms))}
+}
 .case-page{background:#faf9f5;min-height:80vh;outline:none;overflow-wrap:anywhere;word-break:keep-all}
 .case-inner{max-width:840px;padding-block:42px 86px}
 .return{font-size:.9rem;font-weight:600}
@@ -293,37 +308,28 @@ XR 사용자 경험 설계</h2>
         <section class="section" id="work"><div class="wrap">
           <div class="section-head"><h2>프로젝트 및 대외활동</h2></div>
           <div class="grid">
-      <section class="field"><h3>반도체</h3><a class="entry" href="#/work/packaging">
+      <section class="field" style="--column:0"><h3>반도체</h3><a class="entry" href="#/work/packaging" style="--row:0">
         <strong>한밭대학교 반도체 후공정 부트캠프</strong><time>2026.07</time>
-        <span aria-hidden="true">↗</span>
-      </a><a class="entry" href="#/work/ai-workshop">
+      </a><a class="entry" href="#/work/ai-workshop" style="--row:1">
         <strong>반도체공학회 SW 워크숍</strong><time>2026.06</time>
-        <span aria-hidden="true">↗</span>
       </a></section>
-      <section class="field"><h3>AI(인공지능)</h3><a class="entry" href="#/work/cnn-xr">
+      <section class="field" style="--column:1"><h3>AI(인공지능)</h3><a class="entry" href="#/work/cnn-xr" style="--row:0">
         <strong>케디헌 · CNN XR 학습 콘텐츠</strong><time>2026.11</time>
-        <span aria-hidden="true">↗</span>
-      </a><a class="entry" href="#/work/gadurisem">
+      </a><a class="entry" href="#/work/gadurisem" style="--row:1">
         <strong>가두리셈</strong><time>2026.11</time>
-        <span aria-hidden="true">↗</span>
       </a></section>
-      <section class="field"><h3>기획,커뮤니케이션</h3><a class="entry" href="#/work/startup-night">
+      <section class="field" style="--column:2"><h3>기획,커뮤니케이션</h3><a class="entry" href="#/work/startup-night" style="--row:0">
         <strong>GIST 스타트업 나이트</strong><time>2026.08–11</time>
-        <span aria-hidden="true">↗</span>
-      </a><a class="entry" href="#/work/jjunoo">
+      </a><a class="entry" href="#/work/jjunoo" style="--row:1">
         <strong>@jjunoo.zip</strong><time>2026</time>
-        <span aria-hidden="true">↗</span>
       </a></section>
-      <section class="field"><h3>예술</h3><a class="entry" href="#/work/onne">
+      <section class="field" style="--column:3"><h3>예술</h3><a class="entry" href="#/work/onne" style="--row:0">
         <strong>온느뮤지엄 서포터즈</strong><time>2026.12–2027.01</time>
-        <span aria-hidden="true">↗</span>
-      </a><a class="entry" href="#/work/huntopia">
+      </a><a class="entry" href="#/work/huntopia" style="--row:1">
         <strong>마이아트뮤지엄 원그로브점 서포터즈</strong><time>2026.12–2027.02</time>
-        <span aria-hidden="true">↗</span>
       </a></section>
-      <section class="field"><h3>기타</h3><a class="entry" href="#/work/mentoring">
+      <section class="field" style="--column:4"><h3>기타</h3><a class="entry" href="#/work/mentoring" style="--row:0">
         <strong>선배와 함께하는 진로·진학 멘토링</strong><time>2026</time>
-        <span aria-hidden="true">↗</span>
       </a></section></div>
         </div></section>
         <section class="section" id="about"><div class="wrap about">
