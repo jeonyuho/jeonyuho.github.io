@@ -100,11 +100,8 @@ h1,h2,h3,p{margin-top:0}
 .hero h1{font-size:clamp(3.6rem,7vw,7.8rem);letter-spacing:-.075em;line-height:1.1;margin:0 0 24px;font-weight:800}
 .hero h2{white-space:pre-line;font-size:clamp(1.55rem,2.9vw,3.2rem);letter-spacing:-.055em;line-height:1.3;margin-bottom:32px;word-break:keep-all}
 
-.hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:clamp(14px,2vw,32px);font-size:clamp(1rem,1.3vw,1.35rem);font-weight:700}
-.hero-actions .button{background:#e8d5af;color:#111925;font-size:inherit;padding:12px clamp(16px,1.5vw,25px);gap:clamp(12px,1.3vw,22px)}
-.hero-actions .button:hover{background:white}
-.hero-actions a:not(.button){color:#e8d5af}
-.hero-actions a:not(.button) span{margin-left:6px}
+.hero-action.button{background:#e8d5af;color:#111925;font-size:clamp(1rem,1.3vw,1.35rem);padding:12px clamp(16px,1.5vw,25px);gap:clamp(12px,1.3vw,22px)}
+.hero-action.button:hover{background:white}
 .button{display:inline-flex;align-items:center;gap:13px;background:var(--ink);color:white;border:1px solid transparent;border-radius:4px;padding:10px 16px;font-weight:700;font-size:.85rem;text-decoration:none}
 .button:hover{background:var(--accent);text-decoration:none}
 .button.secondary{color:var(--ink);background:white;border-color:var(--rule)}
@@ -337,7 +334,9 @@ h1,h2,h3,p{margin-top:0}
 .contact-row{display:grid;grid-template-columns:1fr;gap:4px;padding:15px 0;border-top:1px solid var(--rule)}
 .contact-row:last-child{border-bottom:1px solid var(--rule)}
 .contact-row dt{font-size:.86rem;color:var(--accent);font-weight:700}
-.contact-row a{font-size:clamp(1.05rem,1.2vw,1.25rem);font-weight:650;overflow-wrap:anywhere}
+#contact .contact-row dd{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:.55em;font-size:clamp(1.05rem,1.2vw,1.25rem)}
+.contact-row svg{width:1em;height:1lh;color:var(--accent)}
+.contact-row a{justify-self:start;max-width:100%;font-weight:650;overflow-wrap:anywhere}
 @media(min-width:781px){
   .home:has(#work:not([hidden])) .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,178px),1fr))}
 }
@@ -370,10 +369,7 @@ h1,h2,h3,p{margin-top:0}
               <p class="kicker mono">GIST 반도체공학과</p>
               <h1 id="person">윤준호</h1>
               
-              <div class="hero-actions">
-                <a class="button" href="#about">소개 및 연락처 <span aria-hidden="true">→</span></a>
-                <a href="#work">프로젝트 보기 <span aria-hidden="true">→</span></a>
-              </div>
+              <a class="button hero-action" href="#work">프로젝트 보기 <span aria-hidden="true">→</span></a>
             </div>
             <section class="carousel" aria-label="대표 프로젝트">
               <div class="slides"><a class="spotlight" href="#/work/cnn-xr" >
@@ -426,13 +422,22 @@ h1,h2,h3,p{margin-top:0}
           </div>
           <section id="contact"><h3>연락처</h3><dl><div class="contact-row">
       <dt>인스타그램</dt>
-      <dd><a class="" href="https://www.instagram.com/jjunoo.zip/" target="_blank" rel="noopener noreferrer">@jjunoo.zip ↗</a></dd>
+      <dd>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".55"/></svg>
+        <a class="" href="https://www.instagram.com/jjunoo.zip/" target="_blank" rel="noopener noreferrer">@jjunoo.zip ↗</a>
+      </dd>
     </div><div class="contact-row">
       <dt>네이버 블로그</dt>
-      <dd><a class="" href="https://blog.naver.com/andrewy4867" target="_blank" rel="noopener noreferrer">blog.naver.com/andrewy4867 ↗</a></dd>
+      <dd>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 4.5h15a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H14l-3.5 3v-3h-6a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2Z"/><path d="M9 14.5v-6l6 6v-6"/></svg>
+        <a class="" href="https://blog.naver.com/andrewy4867" target="_blank" rel="noopener noreferrer">blog.naver.com/andrewy4867 ↗</a>
+      </dd>
     </div><div class="contact-row">
       <dt>이메일</dt>
-      <dd><a href="mailto:jeonyuho972981@gmail.com">jeonyuho972981@gmail.com</a></dd>
+      <dd>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+        <a href="mailto:jeonyuho972981@gmail.com">jeonyuho972981@gmail.com</a>
+      </dd>
     </div></dl></section>
         </div></section>
         <section class="section" id="work"><div class="wrap">
