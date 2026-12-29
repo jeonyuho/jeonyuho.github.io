@@ -61,6 +61,7 @@ body:has(.cover:not([hidden])){background:#111925}
   gap:var(--panel-gap);
 }
 @media(min-width:781px){
+  .home .carousel{width:min(100%,clamp(310px,33.5vw,600px));justify-self:center}
   .home .spot-img{max-height:43svh}
 }
 @media(min-width:781px) and (max-height:840px){
@@ -127,7 +128,7 @@ h1,h2,h3,p{margin-top:0}
 .controls button:hover{background:#233956}
 .controls .playback{font-size:.85rem;font-weight:bold}
 .position{order:-1;margin-right:auto;font-size:clamp(.95rem,1.1vw,1.2rem)}
-.milestones{grid-column:1/-1;min-width:0;margin-top:22px}
+.milestones{--marker-gap:13px;--line-color:#8e7958;--marker-color:#e9d2a8;grid-column:1/-1;min-width:0;margin-top:22px}
 .hero .milestones h2{font-size:clamp(1.2rem,1.6vw,1.65rem);letter-spacing:-.02em;margin:0 0 14px}
 .milestones ol{
   display:flex;
@@ -144,7 +145,7 @@ h1,h2,h3,p{margin-top:0}
 .milestones strong{
   position:relative;
   display:block;
-  margin:13px 0 0 5px;
+  margin:var(--marker-gap) 0 0 5px;
   padding:14px 17px 0 0;
   font-size:clamp(1rem,1.15vw,1.25rem);
   line-height:1.6;
@@ -159,9 +160,25 @@ h1,h2,h3,p{margin-top:0}
   left:0;
   right:-5px;
   height:1px;
-  background:#8e7958;
+  background:var(--line-color);
 }
-.milestones li:last-child strong::before{display:none}
+.milestones li:last-child strong::before{
+  right:2px;
+  background:linear-gradient(to right,var(--line-color),var(--marker-color));
+}
+.milestones li:last-child time{position:relative}
+.milestones li:last-child time::after{
+  content:"";
+  position:absolute;
+  z-index:1;
+  top:calc(100% + var(--marker-gap) + .5px);
+  right:3px;
+  width:8px;
+  height:8px;
+  border-top:1px solid var(--marker-color);
+  border-right:1px solid var(--marker-color);
+  transform:translateY(-50%) rotate(45deg);
+}
 .milestones strong::after{
   content:"";
   position:absolute;
@@ -170,7 +187,7 @@ h1,h2,h3,p{margin-top:0}
   width:9px;
   height:9px;
   border-radius:50%;
-  background:#e9d2a8;
+  background:var(--marker-color);
 }
 @media(max-width:930px) {
   .milestones{margin:0}
@@ -316,7 +333,7 @@ h1,h2,h3,p{margin-top:0}
 .post-controls button:disabled{opacity:.35;cursor:default}
 .post-controls button:hover:enabled{background:var(--soft)}
 .post-controls output,.post-date{font-size:.9rem;color:var(--accent);font-weight:600}
-.post-copy .lead{margin:14px 0;font-weight:650}
+.post-copy .lead{margin:14px 0}
 .post-copy p{max-width:36em}
 .post-copy p:not(.lead){color:var(--muted)}
 .about{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
