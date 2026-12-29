@@ -1,0 +1,1299 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LctUH3U1FR+IOzoUH13WFRhpENwom3CzYij3pvYqzQ0='; style-src 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>윤준호 | 포트폴리오 편집기</title>
+<style id="theme">:root{
+  color-scheme:light;
+  --paper:#efece5;
+  --ink:#161f2c;
+  --accent:#795c32;
+  --muted:#525965;
+  --rule:#d9d4c9;
+  --soft:#f2e8d8;
+  --header-height:clamp(84px,8svh,100px);
+  --pager-height:63px;
+  --serif:Georgia,"Times New Roman","Batang","AppleMyungjo",serif;
+  --mono:"IBM Plex Mono",Consolas,monospace;
+  --sans:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 var(--sans)}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #5480ac;outline-offset:4px}
+img{display:block;width:100%;height:auto}
+.wrap{width:min(1760px,92%);margin-inline:auto}
+[hidden]{display:none!important}
+.home{overflow:clip}
+.home>*,.case-page{outline:none}
+.site-head [aria-current]{color:#e8d5af}
+.cover,.home>.section{min-height:calc(100svh - var(--header-height) - var(--pager-height) - 2px);display:grid;align-items:center}
+.home>.section{padding-block:clamp(24px,5vh,64px)}
+.pager{position:sticky;bottom:0;z-index:2;background:#111925;color:#e8d5af;border-top:1px solid #ffffff26}
+.pager .wrap{height:var(--pager-height);display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.pager button{background:transparent;color:inherit;border:0;padding:8px 0;font-size:clamp(1.06rem,1.55vw,1.35rem);font-weight:700;justify-self:start}
+.pager .forward{justify-self:end}
+.pager button:disabled{visibility:hidden}
+.pager button:hover{text-decoration:underline;text-underline-offset:5px}
+.pager output{font:600 clamp(1rem,1.4vw,1.25rem)/1.4 var(--mono);letter-spacing:.1em}
+body:has(.cover:not([hidden])){background:#111925}
+.home .hero{
+  --panel-gap:clamp(32px,4.25vw,76px);
+  padding-block:clamp(20px,4vh,54px);
+  row-gap:clamp(20px,4vh,52px);
+}
+.hero-main{
+  width:min(100%,clamp(300px,31vw,560px),64svh);
+  margin-inline:auto;
+}
+.hero-main.has-carousel{
+  width:100%;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:start;
+  gap:var(--panel-gap);
+}
+@media(min-width:781px){
+  .home .carousel{width:min(100%,clamp(310px,33.5vw,600px));justify-self:center}
+  .home .spot-img{max-height:43svh}
+}
+@media(min-width:781px) and (max-height:840px){
+  .home .hero{padding-block:15px;row-gap:12px}
+  .home .milestones{margin-top:0}
+  .home .spot-img{max-height:40svh}
+}
+@media(min-width:781px) and (max-height:750px){
+  .home .hero h1{font-size:clamp(3.6rem,6vw,6rem);margin-bottom:14px}
+}
+@media(min-width:1500px) and (max-height:840px){
+  .home .spot-img{max-height:min(40svh,max(180px,calc(100svh - 475px)))}
+}
+@media(max-width:780px){
+  :root{--header-height:68px;--pager-height:52px}
+  .home .hero{row-gap:22px}
+  .hero-main.has-carousel{grid-template-columns:minmax(0,1fr);gap:32px}
+  .home .carousel{width:min(100%,470px);justify-self:center}
+}
+.mono{font:600 .74rem/1.5 var(--mono);letter-spacing:.09em}
+.site-head,.cover{background:#111925;color:#fcfaf5}
+.site-head{border-bottom:1px solid #ffffff24}
+.site-head .wrap{min-height:var(--header-height);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.wordmark{font:normal clamp(1.4rem,1.9vw,2.1rem)/1.4 var(--serif);letter-spacing:.13em}
+.nav{display:flex;gap:clamp(24px,2.3vw,44px);font-size:clamp(1.15rem,1.5vw,1.65rem);color:#e5e3dc}
+.hero{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  padding-block:clamp(32px,3.2vw,52px) 32px;
+  overflow-wrap:anywhere;
+}
+.kicker{display:flex;align-items:center;gap:13px;color:#ddc395;margin-bottom:22px;font:600 clamp(1rem,1.2vw,1.3rem)/1.5 var(--sans);letter-spacing:.02em}
+.kicker::before{content:"";width:30px;height:2px;background:currentColor}
+h1,h2,h3,p{margin-top:0}
+.hero h1{font-size:clamp(3.6rem,7vw,7.8rem);letter-spacing:-.075em;line-height:1.1;margin:0 0 24px;font-weight:800}
+.hero-intro{margin:0;max-width:30em;color:#d9dfe8;font-size:clamp(1.05rem,1.55vw,1.5rem);word-break:keep-all;text-wrap:balance;white-space:pre-line}
+.button{display:inline-flex;align-items:center;gap:13px;background:var(--ink);color:white;border:1px solid transparent;border-radius:4px;padding:10px 16px;font-weight:700;font-size:.85rem;text-decoration:none}
+.button:hover{background:var(--accent);text-decoration:none}
+.button.secondary{color:var(--ink);background:white;border-color:var(--rule)}
+.button.secondary:hover{background:var(--soft)}
+.carousel{min-width:0}
+.slides{display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden}
+.spotlight{grid-area:1/1;min-width:0;background:#111925}
+.spotlight:hover{text-decoration:none}
+.spotlight[inert]{visibility:hidden}
+.spotlight:focus-visible{outline-offset:-3px;outline-color:#bedcff}
+.spot-img{position:relative;display:grid;place-items:center;aspect-ratio:1.95;background:#1a2e49;border:1px solid #ffffff29;border-radius:2px;overflow:hidden}
+.spot-img img{position:absolute;inset:0;height:100%;object-fit:cover}
+.spotlight-card-news .spot-img{background:#111925}
+.spotlight-card-news .spot-img img{object-fit:contain}
+.spot-img strong{padding:1em;font-size:1.4rem}
+.spot-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.spot-top{color:#ddc395;font-size:clamp(.875rem,1vw,1.1rem);font-weight:700;margin:12px 0 4px}
+.spot-top time{color:#cbc6bc;font:normal clamp(.8rem,.95vw,1rem) var(--mono)}
+.spot-bottom{font-size:clamp(1.2rem,1.65vw,1.75rem);letter-spacing:-.04em;line-height:1.35;word-break:keep-all;margin-bottom:12px}
+.spotlight:hover .spot-bottom strong{text-decoration:underline;text-underline-offset:5px}
+.controls{display:flex;align-items:center;gap:4px;border-top:1px solid #ffffff38;padding-top:3px;color:#e8d5af}
+.controls button{border:0;background:transparent;color:inherit;width:42px;height:40px;font-size:1.25rem;line-height:1}
+.controls button:hover{background:#233956}
+.controls .playback{font-size:.85rem;font-weight:bold}
+.position{order:-1;margin-right:auto;font-size:clamp(.95rem,1.1vw,1.2rem)}
+.milestones{--marker-gap:13px;--line-color:#8e7958;--marker-color:#e9d2a8;grid-column:1/-1;min-width:0;margin-top:22px}
+.hero .milestones h2{font-size:clamp(1.2rem,1.6vw,1.65rem);letter-spacing:-.02em;margin:0 0 14px}
+.milestones ol{
+  display:flex;
+  margin:0;
+  padding:0 0 10px;
+  list-style:none;
+  overflow-x:auto;
+  scrollbar-width:thin;
+  scrollbar-color:#516b8d transparent;
+  scroll-snap-type:x proximity;
+}
+.milestones li{flex:1 0 clamp(145px,12vw,184px);scroll-snap-align:start;min-width:0}
+.milestones time{display:block;color:#dfc69b;font:600 clamp(.9rem,1.05vw,1.15rem)/1.5 var(--mono);min-height:1.5em;padding-left:5px}
+.milestones strong{
+  position:relative;
+  display:block;
+  margin:var(--marker-gap) 0 0 5px;
+  padding:14px 17px 0 0;
+  font-size:clamp(1rem,1.15vw,1.25rem);
+  line-height:1.6;
+  font-weight:500;
+  letter-spacing:-.02em;
+  word-break:keep-all;
+}
+.milestones strong::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  right:-5px;
+  height:1px;
+  background:var(--line-color);
+}
+.milestones li:last-child strong::before{
+  right:2px;
+  background:linear-gradient(to right,var(--line-color),var(--marker-color));
+}
+.milestones li:last-child time{position:relative}
+.milestones li:last-child time::after{
+  content:"";
+  position:absolute;
+  z-index:1;
+  top:calc(100% + var(--marker-gap) + .5px);
+  right:3px;
+  width:8px;
+  height:8px;
+  border-top:1px solid var(--marker-color);
+  border-right:1px solid var(--marker-color);
+  transform:translateY(-50%) rotate(45deg);
+}
+.milestones strong::after{
+  content:"";
+  position:absolute;
+  top:-4px;
+  left:-4px;
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:var(--marker-color);
+}
+@media(max-width:930px) {
+  .milestones{margin:0}
+}
+@media(max-width:780px){
+  .milestones{grid-row:2}
+}
+#work{background:#111925;color:#fcfaf5;border-top:0;align-items:start}
+#about{background:var(--paper)}
+.section{padding:54px 0 68px;border-top:1px solid var(--rule);scroll-margin-top:20px}
+.section-head{margin-bottom:clamp(36px,3.2vw,58px)}
+.section-head p{margin:12px 0 0;color:#b0b9c6;font-size:clamp(.9rem,1.05vw,1.1rem);word-break:keep-all}
+.section h2{font-size:clamp(2rem,3.4vw,3.75rem);letter-spacing:-.06em;line-height:1.15;margin-bottom:0}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,202px),1fr));
+  gap:16px;
+  align-items:start;
+}
+.field{min-width:0;overflow-wrap:anywhere;word-break:keep-all}
+.field h3{
+  margin:8px 0 16px;
+  border-left:2px solid #b09261;
+  padding-left:10px;
+  color:#e8d5af;
+  font-size:clamp(1.17rem,1.45vw,1.55rem);
+  line-height:1.25;
+  letter-spacing:-.04em;
+}
+.entry{
+  background:linear-gradient(145deg,#fffdf9,#f8f6f1 62%,#f1efea);
+  color:var(--ink);
+  border:1px solid #e5e4e1;
+  border-radius:10px;
+  padding:17px 18px;
+  min-height:clamp(110px,9vw,155px);
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:7px;
+  align-content:center;
+  transition:border-color .2s,box-shadow .2s;
+}
+.entry + .entry{margin-top:12px}
+.entry:hover,.entry:focus-visible{border-color:#c8ccd1;box-shadow:0 5px 16px #060a1240;text-decoration:none}
+.entry strong{font-size:clamp(1.06rem,1.35vw,1.45rem);letter-spacing:-.035em;line-height:1.45}
+.entry time{grid-column:1;font:normal clamp(.88rem,1vw,1.1rem)/1.4 var(--mono);color:var(--muted)}
+@keyframes unfold{
+  from{opacity:0;transform:translateY(-18px);clip-path:inset(0 0 100% 0 round 10px)}
+  to{opacity:1;transform:translateY(0);clip-path:inset(0 0 0 0 round 10px)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .entry{
+    animation:unfold 440ms cubic-bezier(.2,.75,.25,1) backwards;
+    animation-delay:var(--reveal-delay,60ms);
+  }
+  .entry:focus-visible{animation:none}
+}
+.case-page{background:#faf9f5;min-height:80vh;outline:none;overflow-wrap:anywhere;word-break:keep-all}
+.case-inner{max-width:1080px;padding-block:42px 86px}
+.return{font-size:clamp(1rem,1.15vw,1.2rem);font-weight:600}
+.case-meta{border-top:1px solid #b5996d;margin:36px 0 16px;padding-top:22px;color:var(--accent);display:flex;justify-content:space-between;gap:15px;font-size:.92rem}
+.case-meta time{font-family:var(--mono)}
+.case-page h1{font-size:clamp(2rem,4vw,3.3rem);line-height:1.28;letter-spacing:-.055em;margin-bottom:16px}
+.case-page strong{color:var(--accent)}
+.case-page p{white-space:pre-line;line-height:1.8}
+.lead{font-size:clamp(1.1rem,1.55vw,1.5rem);margin:18px 0 34px}
+.story{border-top:1px solid var(--rule);margin-top:32px;padding-top:26px;color:#3b4350;font-size:clamp(1rem,1.2vw,1.25rem)}
+.case-evidence{width:min(100%,380px);margin:36px 0 0}
+.case-evidence figcaption{margin-bottom:12px;color:var(--accent);font-size:1.1rem;font-weight:700}
+.case-evidence img{border:1px solid var(--rule);border-radius:4px}
+.case-with-evidence{
+  --caption-line-height:1.8rem;
+  --caption-gap:12px;
+  display:grid;
+  grid-template-columns:minmax(0,380px) minmax(0,1fr);
+  align-items:start;
+  gap:clamp(24px,4vw,50px);
+  margin-top:28px;
+}
+.case-with-evidence .case-evidence,.case-with-evidence .lead{margin-top:0}
+.case-with-evidence figcaption{line-height:var(--caption-line-height);margin-bottom:var(--caption-gap)}
+.case-with-evidence .lead{margin-bottom:0}
+.case-with-evidence .story{margin-top:20px;padding-top:20px}
+.case-documents{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+.case-documents-media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(min-width:741px){
+  .case-evidence-copy{margin-top:calc(var(--caption-line-height) + var(--caption-gap))}
+}
+@media(max-width:740px){
+  .case-with-evidence{grid-template-columns:1fr}
+  .case-documents .case-evidence-copy{grid-row:1}
+}
+@media(max-width:450px){
+  .case-documents-media{grid-template-columns:1fr}
+}
+.case-artwork img{width:auto;max-width:100%;max-height:960px;border-radius:4px}
+@media(max-width:620px){.entry{min-height:0}}
+.case-byline{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 20px}
+.text-link{color:var(--accent);font-size:.95rem;font-weight:700;text-decoration:underline}
+.case-social .lead{margin:22px 0 28px}
+.case-social .case-inner>img{border:1px solid var(--rule);border-radius:8px}
+.case-social .story{margin-top:24px;padding-top:20px}
+.case-page:has(.case-post) .case-inner{padding-top:30px}
+.case-page:has(.case-post) .case-meta{margin-top:26px}
+.case-post{
+  display:grid;
+  grid-template-columns:minmax(0,400px) minmax(0,1fr);
+  gap:clamp(24px,5vw,64px);
+  align-items:center;
+  margin-top:32px;
+}
+.case-post + .case-post{margin-top:44px;padding-top:44px;border-top:1px solid var(--rule)}
+.post-copy h2{font-size:clamp(1.25rem,2.2vw,1.8rem);letter-spacing:-.04em;line-height:1.35;margin:10px 0 0}
+.post-gallery{min-width:0;border:1px solid var(--rule);border-radius:9px;background:#fff;overflow:hidden}
+.post-track{
+  position:relative;
+  display:flex;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  overscroll-behavior-inline:contain;
+  scrollbar-width:none;
+  aspect-ratio:4/5;
+}
+.post-track:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.post-track img{flex:0 0 100%;min-width:0;object-fit:contain;scroll-snap-align:start}
+.post-controls{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;text-align:center;border-top:1px solid var(--rule)}
+.post-controls button{min-height:44px;background:transparent;color:var(--ink);border:0;font-size:1.35rem}
+.post-controls button:disabled{opacity:.35;cursor:default}
+.post-controls button:hover:enabled{background:var(--soft)}
+.post-controls output,.post-date{font-size:.9rem;color:var(--accent);font-weight:600}
+.post-copy .lead{margin:14px 0}
+.post-copy p:not(.lead){color:var(--muted)}
+.about{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.about-profile{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(20px,3vw,46px)}
+.portrait{width:clamp(150px,17vw,250px);border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.about p{color:var(--muted);word-break:keep-all;white-space:pre-line;margin:18px 0 0;font-size:clamp(1.05rem,1.3vw,1.4rem)}
+.about-memberships{margin-top:clamp(18px,2vw,30px)}
+.about-memberships h3{margin:0 0 6px;color:var(--accent);font-size:.86rem}
+.about-memberships ul{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+.about-memberships li{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;font-weight:650}
+.about-memberships li span{color:var(--muted);font-size:.875rem;font-weight:400}
+#contact h3{font-size:clamp(1.4rem,2vw,2.1rem);letter-spacing:-.045em;margin:0 0 12px}
+#contact dl,#contact dd{margin:0}
+.contact-row{display:grid;grid-template-columns:1fr;gap:4px;padding:15px 0;border-top:1px solid var(--rule)}
+.contact-row:last-child{border-bottom:1px solid var(--rule)}
+.contact-row dt{font-size:.86rem;color:var(--accent);font-weight:700}
+#contact .contact-row dd{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:.55em;font-size:clamp(1.05rem,1.2vw,1.25rem)}
+.contact-row svg{width:1em;height:1lh;color:var(--accent)}
+.contact-row a{justify-self:start;max-width:100%;font-weight:650;overflow-wrap:anywhere}
+@media(min-width:781px){
+  .home:has(#work:not([hidden])) .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,178px),1fr))}
+}
+@media(max-width:780px){
+  .about{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+  .case-post{grid-template-columns:1fr}
+  .post-copy{grid-row:1}
+  .portrait{width:min(140px,38vw)}
+}
+.editor-bar{background:var(--ink);color:white;padding:9px 0;font-size:.83rem}
+.editor-bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.editor-bar a{margin-inline-start:auto}
+.editor-bar button{background:#fff;color:var(--ink);border:0;border-radius:4px;padding:5px 11px;font-weight:700}
+.editor{padding:30px 0 70px;background:var(--paper);border-bottom:1px solid var(--rule)}
+.editor[hidden]{display:none}
+.editor h2{font-size:1.7rem;margin-bottom:5px;letter-spacing:-.055em}
+.editor p{color:var(--muted);font-size:.88rem;margin-bottom:13px}
+.publish-settings{padding:14px 17px;background:#fff;border:1px solid var(--rule);border-radius:5px}
+.publish-settings p{margin-block:10px}
+.publish-settings p a{text-decoration:underline}
+.publish-settings label{max-width:34rem;margin-block:12px}
+.toolbar{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0}
+.editor fieldset{border:1px solid var(--rule);background:#fff;border-radius:5px;margin:0 0 13px;padding:13px 17px 17px;min-inline-size:0}
+.editor legend{padding-inline:6px;font-weight:700}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 15px}
+.editor label{display:grid;gap:4px;font-weight:700;font-size:.82rem}
+.editor label.wide{grid-column:1/-1}
+.editor input:not([type=file]),.editor textarea{width:100%;border:1px solid #a8bdd5;border-radius:3px;padding:7px 9px;background:#fff;color:var(--ink)}
+.editor textarea{min-height:70px;resize:vertical}
+.editor input[type=file]{max-width:100%}
+.editor img.thumb{margin-top:7px;width:min(100%,160px);border-radius:3px}
+.editor summary{cursor:pointer;font-weight:700}
+.editor details{margin-top:21px}
+.editor details fieldset:first-of-type{margin-top:10px}
+.editor .micro{background:white;border:1px solid #92abc5;border-radius:3px;padding:4px 8px;color:var(--ink);font-size:.8rem}
+.post-fields{margin-top:16px}
+.status{min-height:1.5em}
+@media(max-width:930px){.wrap{width:calc(100% - 56px)}.hero{gap:32px;padding-block:48px}.grid{gap:26px 18px}.about{gap:34px}}
+@media(max-width:780px){
+  .hero{grid-template-columns:1fr;gap:44px}
+  
+}
+@media(max-width:620px){.wrap{width:calc(100% - 34px)}.nav{gap:12px;font-size:1rem}.hero{grid-template-columns:1fr;padding-block:38px;gap:38px}.hero h1{font-size:3.3rem;margin-bottom:17px}.wordmark{font-size:1.08rem;letter-spacing:.08em}.grid,.form-grid{grid-template-columns:1fr}.section{padding-block:38px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="editor-bar"><div class="wrap"><strong>포트폴리오 편집기</strong><a href="../" target="_blank" rel="noopener noreferrer">공개 사이트 보기 ↗</a><button type="button" id="toggle" aria-expanded="true" aria-controls="editor">편집창 접기</button></div></div>
+<section class="editor" id="editor"  aria-labelledby="editor-heading"><div class="wrap">
+<h2 id="editor-heading" tabindex="-1">포트폴리오 수정</h2>
+<p>수정 내용은 아래 미리보기에 바로 반영됩니다. 공개하기 전에 이 브라우저에 임시 저장할 수 있습니다.</p>
+<p class="status" id="status" role="status">공개 포트폴리오를 불러오는 중입니다…</p>
+<div id="editor-controls" inert>
+<details class="publish-settings">
+  <summary>공개 사이트에 게시</summary>
+  <p>본인 GitHub 계정에서 <code>jeonyuho.github.io</code> 저장소에만 접근하는 Fine-grained 토큰을 만들고, Contents 권한을 읽기 및 쓰기로 설정해 주세요. 토큰은 이 탭에서만 사용됩니다.</p>
+  <p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">GitHub에서 게시 토큰 만들기 ↗</a></p>
+  <label>GitHub 게시 토큰<input id="publish-token" type="password" autocomplete="off" spellcheck="false"></label>
+  <button type="button" class="button" id="publish">공개 사이트에 게시</button>
+</details>
+<div class="toolbar">
+<button type="button" class="button secondary" id="save">이 브라우저에 임시 저장</button>
+<button type="button" class="button secondary" id="reload-published">최신 공개본 열기</button>
+<button type="button" class="button secondary" id="export">공개용 HTML 내려받기</button>
+<button type="button" class="button secondary" id="backup">JSON 백업</button>
+<button type="button" class="button secondary" id="import">백업 가져오기</button>
+<input type="file" id="import-file" accept=".json,application/json" hidden>
+</div>
+<div id="fields"></div>
+</div>
+</div></section>
+<div id="preview"></div>
+
+<script>function portfolioRenderer() {
+  const version = 12;
+  function escape(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character =>
+      ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[character]);
+  }
+  function web(value) {
+    try {
+      const url = new URL(value);
+      return ["https:", "http:"].includes(url.protocol) ? url.href : "";
+    } catch { return ""; }
+  }
+  function picture(project) {
+    const image = /^data:image\/(?:webp|jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(project.image || "") ? project.image : web(project.image);
+    return image ? `<img src="${escape(image)}" alt="${escape(project.alt)}" loading="lazy">` : "";
+  }
+  function external(href, text, className = "") {
+    return href ? `<a class="${className}" href="${escape(href)}" target="_blank" rel="noopener noreferrer">${escape(text)} ↗</a>` : "";
+  }
+  function renderPosts(item, summary, body) {
+    return (item.posts || []).map(post => {
+      const title = post.title || item.title;
+      const images = post.images.map((image,index) => picture({image,alt:`${title} 카드뉴스 ${index + 1}장`})).filter(Boolean);
+      if (!images.length) return "";
+      return `<section class="case-post" aria-label="${escape(title)}">
+        <div class="post-gallery" role="group" aria-label="카드뉴스 캐러셀">
+          <div class="post-track" tabindex="0" aria-label="카드뉴스 이미지">${images.join("")}</div>
+          ${images.length > 1 ? `<div class="post-controls">
+            <button class="post-back" type="button" aria-label="이전 이미지" disabled>←</button>
+            <output aria-label="카드뉴스 위치">1 / ${images.length}</output>
+            <button class="post-next" type="button" aria-label="다음 이미지">→</button>
+          </div>` : ""}
+        </div>
+        <div class="post-copy">
+          ${post.publishedOn ? `<div class="post-date">게시일 <time datetime="${escape(post.publishedOn)}">${escape(post.publishedOn.replaceAll("-","."))}</time></div>` : ""}
+          ${post.title ? `<h2>${escape(title)}</h2>` : ""}
+          <p class="lead">${escape(post.summary || summary)}</p>
+          ${body && !post.summary ? `<p>${escape(body)}</p>` : ""}
+          ${external(web(post.link), "인스타그램 게시물 보기", "text-link")}
+        </div>
+      </section>`;
+    }).join("");
+  }
+  function startDeck(root) {
+    const home = root.querySelector(".home");
+    const pages = Array.from(home.children);
+    const cases = root.querySelectorAll(".case-page");
+    const pager = root.querySelector(".pager");
+    const title = document.title;
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    for (const gallery of root.querySelectorAll(".post-gallery")) {
+      const track = gallery.querySelector(".post-track");
+      const count = track.children.length;
+      const previousCard = gallery.querySelector(".post-back");
+      const nextCard = gallery.querySelector(".post-next");
+      const position = gallery.querySelector("output");
+      if (!position) continue;
+      let currentCard = 0;
+      function stepCard(direction) {
+        const target = track.children[currentCard + direction];
+        if (target) track.scrollTo({left:target.offsetLeft, behavior:motion.matches ? "instant" : "smooth"});
+      }
+      track.onscroll = () => {
+        currentCard = Math.round(track.scrollLeft / track.clientWidth);
+        position.textContent = (currentCard + 1) + " / " + count;
+        previousCard.disabled = currentCard === 0;
+        nextCard.disabled = currentCard === count - 1;
+      };
+      gallery.onkeydown = event => {
+        if (!["ArrowLeft","ArrowRight"].includes(event.key) || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        event.preventDefault();
+        stepCard(event.key === "ArrowLeft" ? -1 : 1);
+      };
+      previousCard.onclick = () => stepCard(-1);
+      nextCard.onclick = () => stepCard(1);
+    }
+    const routes = pages.map(page => page.classList.contains("cover") ? "#top" : "#" + page.id);
+    const names = {"#top":"표지","#work":"프로젝트","#about":"소개"};
+    const back = pager.querySelector(".back");
+    const forward = pager.querySelector(".forward");
+    let index = -1;
+    function navigate(event) {
+      const active = Array.from(cases).find(page => "#" + page.id === location.hash);
+      const route = location.hash === "#contact" ? "#about" : location.hash;
+      const previous = index;
+      index = active ? -1 : Math.max(0,routes.indexOf(route));
+      for (const page of cases) page.hidden = page !== active;
+      pages.forEach((page,i) => { page.hidden = i !== index; });
+      home.hidden = pager.hidden = Boolean(active);
+      const visiblePage = pages[index];
+      if (visiblePage?.id === "work" && index !== previous && !motion.matches) {
+        const cards = Array.from(visiblePage.querySelectorAll(".entry"), card => ({
+          card,
+          top: Math.round(card.getBoundingClientRect().top)
+        }));
+        const rows = Array.from(new Set(cards.map(({top}) => top))).sort((a, b) => a - b);
+        const rowDelay = Math.min(200, 800 / Math.max(1, rows.length - 1));
+        for (const {card, top} of cards) {
+          card.style.setProperty("--reveal-delay", (60 + rows.indexOf(top) * rowDelay) + "ms");
+        }
+      }
+      document.title = active ? active.querySelector("h1").textContent + " | " + title : title;
+      root.querySelectorAll(".site-head a").forEach(link=>{
+        if (link.hash === (active ? "#work" : route || "#top")) link.setAttribute("aria-current","page");
+        else link.removeAttribute("aria-current");
+      });
+      for (const [button,step] of [[back,-1],[forward,1]]) {
+        const destination = routes[index+step];
+        button.disabled = !destination;
+        button.textContent = !destination ? "" : step < 0 ? "← " + names[destination] : names[destination] + " →";
+      }
+      pager.querySelector("output").textContent = (index+1) + " / " + pages.length;
+      if (event && previous >= 0 && index >= 0 && previous !== index && !motion.matches) {
+        pages[index].animate([{transform:`translateX(${index>previous? "12%" : "-12%"})`,opacity:.3},{transform:"translateX(0)",opacity:1}],{duration:370,easing:"ease-out"});
+      }
+      if (event || root === document) {
+        const section = active || pages[index];
+        section.tabIndex = -1;
+        section.focus({preventScroll:true});
+        if (location.hash === "#contact") root.querySelector("#contact")?.scrollIntoView({behavior:"instant",block:"nearest"});
+        else root.querySelector(".site-head").scrollIntoView({behavior:"instant"});
+      }
+    }
+    function step(direction) {
+      if (index >= 0 && routes[index+direction]) location.hash = routes[index+direction];
+    }
+    function onKey(event) {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || index < 0) return;
+      if (event.target.closest("input,textarea,select,[contenteditable],.milestones ol")) return;
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        event.preventDefault();
+        step(event.key === "ArrowLeft" ? -1 : 1);
+      }
+    }
+    let start;
+    home.ontouchstart = event => {
+      const track = event.target.closest(".milestones ol");
+      start = event.touches.length === 1 && !(track && track.scrollWidth > track.clientWidth) ? event.touches[0] : null;
+    };
+    home.ontouchend = event => {
+      if (!start) return;
+      const end = event.changedTouches[0];
+      const dx = end.clientX-start.clientX;
+      if (Math.abs(dx)>55 && Math.abs(dx)>1.6*Math.abs(end.clientY-start.clientY)) step(dx<0 ? 1 : -1);
+      start = null;
+    };
+    back.onclick = ()=>step(-1);
+    forward.onclick = ()=>step(1);
+    window.addEventListener("hashchange",navigate);
+    window.addEventListener("keydown",onKey);
+    navigate();
+    return () => {
+      window.removeEventListener("hashchange",navigate);
+      window.removeEventListener("keydown",onKey);
+      document.title = title;
+    };
+  }
+  function startCarousel(root) {
+    const stopDeck = startDeck(root);
+    let timer;
+    function cleanup() {
+      stopDeck();
+      clearTimeout(timer);
+    }
+    const carousel = root.querySelector(".carousel");
+    const slides = carousel?.querySelectorAll(".spotlight");
+    if (!slides || slides.length < 2) return cleanup;
+    const toggle = carousel.querySelector(".playback");
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    let paused = motion.matches;
+    let current = 0;
+    function schedule() {
+      clearTimeout(timer);
+      if (!paused && !carousel.querySelector(".spotlight:focus")) {
+        timer = setTimeout(() => move(1), 4500);
+      }
+    }
+    function move(direction) {
+      const previous = slides[current];
+      current = (current + direction + slides.length) % slides.length;
+      const next = slides[current];
+      previous.inert = true;
+      next.inert = false;
+      carousel.querySelector(".position").textContent = (current + 1) + " / " + slides.length;
+      for (const slide of slides) {
+        slide.getAnimations().forEach(animation => animation.cancel());
+      }
+      if (!motion.matches) {
+        const options = {duration: 550, easing: "cubic-bezier(.22,.68,.28,1)"};
+        const center = {transform:"translateX(0)", visibility:"visible"};
+        previous.animate([center, {transform:"translateX(" + (-direction * 100) + "%)", visibility:"visible"}], options);
+        next.animate([{transform:"translateX(" + (direction * 100) + "%)"}, center], options);
+      }
+      schedule();
+    }
+    function updatePlayback() {
+      toggle.textContent = paused ? "▶" : "Ⅱ";
+      toggle.setAttribute("aria-label", paused ? "자동 재생" : "일시 정지");
+      schedule();
+    }
+    toggle.onclick = () => { paused = !paused; updatePlayback(); };
+    carousel.querySelector(".previous").onclick = () => move(-1);
+    carousel.querySelector(".next").onclick = () => move(1);
+    carousel.onfocusin = schedule;
+    carousel.onfocusout = schedule;
+    updatePlayback();
+    return cleanup;
+  }
+  const fields = ["반도체","AI(인공지능)","기획,커뮤니케이션","예술","기타"];
+  function content(data) {
+    const {profile, projects, activities} = data;
+    const milestones = [...data.education, ...activities, ...projects]
+      .filter(item => item.milestone?.trim())
+      .map(item => ({label:item.milestone, date:(item.date || item.year || "").trim()}));
+    function dateKey(date) {
+      const parts = date.match(/(\d{4})(?:\D+(\d{1,2}))?/);
+      return parts ? Number(parts[1]) * 100 + Number(parts[2] || 0) : Infinity;
+    }
+    milestones.sort((a,b) => dateKey(a.date) - dateKey(b.date));
+    const timeline = milestones.map(item => `<li><time>${escape(item.date)}</time><strong>${escape(item.label)}</strong></li>`).join("");
+    const slides = projects.map((project, index) => {
+      const image = picture(project);
+      const cardNews = project.posts?.length || project.id === "jjunoo";
+      return `<a class="spotlight${cardNews ? " spotlight-card-news" : ""}" href="#/work/${escape(project.id)}" ${index ? "inert" : ""}>
+        <div class="spot-img">${image || `<strong>${escape(project.title)}</strong>`}</div>
+        <div class="spot-top"><span>${escape(project.role)}</span><time>${escape(project.year)}</time></div>
+        <div class="spot-bottom"><strong>${escape(project.title)}</strong></div>
+      </a>`;
+    }).join("");
+    const mail = /^[^\s<>"'@]+@[^\s<>"'@]+\.[^\s<>"'@]+$/.test(profile.email) ? profile.email : "";
+    const social = web(profile.social);
+    const blog = web(profile.blog);
+    const handle = social ? new URL(social).pathname.split("/").filter(Boolean)[0] : "";
+    const contacts = [
+      {
+        label:"인스타그램",
+        link:external(social, handle ? "@" + handle : "인스타그램"),
+        icon:`<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".55"/>`
+      },
+      {
+        label:"네이버 블로그",
+        link:blog && external(blog, new URL(blog).hostname + new URL(blog).pathname.replace(/\/$/,"")),
+        icon:`<rect x="2.75" y="2.75" width="18.5" height="18.5" rx="3.75"/><path d="M7.25 7v10.1M17 6.25v11.5"/><circle cx="10.6" cy="13.4" r="3.35"/>`
+      },
+      {
+        label:"이메일",
+        link:mail && `<a href="mailto:${escape(mail)}">${escape(mail)}</a>`,
+        icon:`<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/>`
+      }
+    ];
+    const contactRows = contacts.map(({label,link,icon}) => link ? `<div class="contact-row">
+      <dt>${label}</dt>
+      <dd>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${icon}</svg>
+        ${link}
+      </dd>
+    </div>` : "").join("");
+    const portrait = picture({image:profile.image,alt:profile.name + " 프로필 사진"});
+    const memberships = activities.filter(item => item.title?.trim() && item.note?.trim() === "학생 회원")
+      .map(item => `<li>${escape(item.title)} <span>${escape(item.note.trim())}</span></li>`).join("");
+    const groups = new Map(fields.map(name => [name, []]));
+    const pages = [];
+    function addEntry(item, date, summary, body) {
+      const field = item.category.trim() || "기타";
+      const id = "/work/" + escape(item.id);
+      if (!groups.has(field)) groups.set(field, []);
+      const entries = groups.get(field);
+      entries.push(`<a class="entry" href="#${id}">
+        <strong>${escape(item.title)}</strong><time>${escape(date)}</time>
+      </a>`);
+      const link = external(web(item.link), item.label || "관련 링크", "text-link");
+      const post = renderPosts(item, summary, body);
+      const image = item.detailImage ? picture({image:item.detailImage,alt:item.detailAlt}) : picture(item);
+      const certificate = picture({image:item.certificateImage,alt:item.title + " 활동증명서"});
+      const proof = certificate ? `<figure class="case-evidence">
+        <figcaption>서포터즈 활동증명서</figcaption>
+        ${certificate}
+      </figure>` : "";
+      const evidence = image && item.caption ? `<figure class="case-evidence">
+        <figcaption>${escape(item.caption)}</figcaption>
+        ${image}
+      </figure>` : "";
+      const description = `<p class="lead">${escape(summary)}</p>`;
+      const story = body ? `<p class="story">${escape(body)}</p>` : "";
+      const documents = item.id === "startup-night" && image && proof ? `<div class="case-with-evidence case-documents">
+        <div class="case-documents-media">
+          <figure class="case-evidence">
+            <figcaption>공식 포스터</figcaption>
+            ${image}
+          </figure>
+          ${proof}
+        </div>
+        <div class="case-evidence-copy">${description}${story}</div>
+      </div>` : "";
+      const detail = documents || (evidence ? `<div class="case-with-evidence">
+        ${evidence}
+        <div class="case-evidence-copy">${description}${story}</div>
+      </div>` : `
+        ${description}
+        ${image && item.detailImage ? `<div class="case-artwork">${image}</div>` : image}
+        ${story}
+        ${proof}`);
+      pages.push(`<article hidden tabindex="-1" class="case-page${item.id === "jjunoo" ? " case-social" : ""}" id="${id}">
+        <div class="wrap case-inner">
+          <a class="return" href="#work">← 전체 활동 목록</a>
+          <div class="case-meta">${escape(field)} <time>${escape(date)}</time></div>
+          <h1>${escape(item.title)}</h1>
+          ${item.role || link ? `<div class="case-byline">
+            ${item.role ? `<strong>${escape(item.role)}</strong>` : ""}
+            ${link}
+          </div>` : ""}
+          ${post ? post + proof : detail}
+        </div>
+      </article>`);
+    }
+    for (const project of projects) addEntry(project, project.year, project.summary, project.details);
+    for (const item of activities) {
+      if (item.category?.trim()) addEntry(item, item.date, item.note, item.details);
+    }
+    const work = Array.from(groups).filter(([, entries]) => entries.length).map(([field, entries]) => `
+      <section class="field"><h3>${escape(field)}</h3>${entries.join("")}</section>`).join("");
+    return `
+      <header class="site-head" id="top"><div class="wrap">
+        <a class="wordmark mono" href="#top">${escape(profile.roman)}</a>
+        <nav class="nav" aria-label="주 메뉴"><a href="#about">소개</a>${work ? '<a href="#work">프로젝트</a>' : ""}</nav>
+      </div></header>
+      <main><div class="home">
+        <div class="cover"><section class="wrap hero" aria-labelledby="person">
+          <div class="hero-main${slides ? " has-carousel" : ""}">
+            <div class="identity">
+              <p class="kicker mono">${escape(profile.affiliation)}</p>
+              <h1 id="person">${escape(profile.name)}</h1>
+              ${profile.headline?.trim() ? `<p class="hero-intro">${escape(profile.headline)}</p>` : ""}
+            </div>
+            ${slides ? `<section class="carousel" aria-label="대표 프로젝트">
+              <div class="slides">${slides}</div>
+              ${projects.length > 1 ? `<div class="controls">
+                <button class="previous" aria-label="이전 프로젝트">←</button>
+                <span class="position mono">1 / ${projects.length}</span>
+                <button class="next" aria-label="다음 프로젝트">→</button>
+                <button class="playback" aria-label="일시 정지">Ⅱ</button>
+              </div>` : ""}
+            </section>` : ""}
+          </div>
+          ${timeline ? `<section class="milestones" aria-label="주요 이력">
+            <h2>주요 이력</h2>
+            <ol tabindex="0" aria-label="주요 이력 연표">${timeline}</ol>
+          </section>` : ""}
+        </section></div>
+        <section class="section" id="about"><div class="wrap about">
+          <div class="about-profile">
+            ${portrait ? `<div class="portrait">${portrait}</div>` : ""}
+            <div>
+              <h2>소개</h2><p>${escape(profile.about)}</p>
+              ${memberships ? `<div class="about-memberships">
+                <h3>학회 소속</h3><ul role="list">${memberships}</ul>
+              </div>` : ""}
+            </div>
+          </div>
+          ${contactRows ? `<section id="contact"><h3>연락처</h3><dl>${contactRows}</dl></section>` : ""}
+        </div></section>
+        ${work ? `<section class="section" id="work"><div class="wrap">
+          <div class="section-head">
+            <h2>프로젝트 및 대외활동</h2>
+            <p>각 카드를 선택하시면 해당 활동의 상세 페이지로 이동합니다.</p>
+          </div>
+          <div class="grid">${work}</div>
+        </div></section>` : ""}
+      </div>${pages.join("")}</main>
+      <nav class="pager" aria-label="페이지 이동">
+        <div class="wrap"><button class="back" type="button"></button><output aria-label="현재 페이지"></output><button type="button" class="forward"></button></div>
+      </nav>
+      `;
+  }
+  function embeddedImages(markup) {
+    const images = markup.matchAll(/<img src="(data:image\/(?:webp|jpeg|png);base64,[A-Za-z0-9+/=]+)"/g);
+    return [...new Set(Array.from(images, match => match[1]))];
+  }
+  function readSnapshot(html, buildId) {
+    const snapshot = html.match(/<script type="application\/json" id="portfolio-data" data-build="([a-f0-9]+)">([\s\S]*?)<\/script>/);
+    if (!snapshot || snapshot[1] !== buildId) throw Error("편집기와 공개 사이트의 버전이 다릅니다. 배포가 끝난 뒤 이 페이지를 새로고침해 주세요.");
+    const images = embeddedImages(html);
+    return JSON.parse(snapshot[2], (key,value) => {
+      if (!Number.isInteger(value?.portfolioImage)) return value;
+      const image = images[value.portfolioImage];
+      if (!image) throw Error("공개 포트폴리오의 이미지를 불러올 수 없습니다.");
+      return image;
+    });
+  }
+  function page(data, css, buildId = "") {
+    const markup = content(data);
+    let snapshot = "";
+    if (buildId) {
+      const images = new Map(embeddedImages(markup).map((image,index) => [image,index]));
+      const state = JSON.stringify({...data,version}, (key,value) => images.has(value) ? {portfolioImage:images.get(value)} : value);
+      snapshot = `<script type="application/json" id="portfolio-data" data-build="${escape(buildId)}">${state.replaceAll("<","\\u003c")}<\/script>`;
+    }
+    const editRedirect = buildId ? `function openEditor() {
+      if (location.hash !== "#edit") return false;
+      location.replace("./edit/");
+      return true;
+    }
+    addEventListener("hashchange", openEditor);
+    if (!openEditor()) ` : "";
+    return `<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111925">
+<meta name="description" content="${escape(data.profile.about)}">
+<title>${escape(data.profile.name)} | 포트폴리오</title>
+<style>${css.split(".editor-bar{")[0] + css.slice(css.indexOf("@media", css.indexOf(".editor-bar{")))}</style>
+</head>
+<body>${markup}${snapshot}<script>${startDeck.toString()}
+${editRedirect}(${startCarousel.toString()})(document);<\/script></body>
+</html>`;
+  }
+  return {escape, picture, content, page, readSnapshot, startCarousel, fields, version};
+}
+
+async function portfolioEditor(publisher, buildId = publisher?.buildId) {
+  const api = portfolioRenderer();
+  const css = document.querySelector("#theme").textContent;
+  const panel = document.querySelector("#editor");
+  const form = document.querySelector("#fields");
+  const preview = document.querySelector("#preview");
+  const status = document.querySelector("#status");
+  const toggle = document.querySelector("#toggle");
+  const controls = document.querySelector("#editor-controls");
+  const key = publisher ? "junho-portfolio-web-v1" : "junho-portfolio-v1";
+  function say(message) { status.textContent = message; }
+  let published;
+  if (publisher) {
+    try { published = await publisher.read(api); }
+    catch (problem) {
+      say(problem.name === "TimeoutError" || problem instanceof TypeError
+        ? "공개 포트폴리오에 연결할 수 없습니다. 네트워크를 확인하고 새로고침해 주세요." : problem.message);
+      return;
+    }
+  }
+  const seed = published?.data || JSON.parse(document.querySelector("#initial").textContent);
+  const schema = {
+    profile: {name:"이름",roman:"영문 이름",affiliation:"소속",headline:"한 줄 소개",about:"소개 본문",image:"프로필 사진",social:"인스타그램 주소",blog:"블로그 주소",email:"공개 이메일 (선택)"},
+    projects: {title:"프로젝트명",category:"분야 (같은 이름끼리 묶음)",year:"기간",role:"역할 및 성과",summary:"요약",details:"상세 내용",image:"대표 이미지",alt:"이미지 설명",detailImage:"상세 페이지 이미지",detailAlt:"상세 이미지 설명",certificateImage:"활동증명서",link:"관련 링크 주소",label:"관련 링크 이름"},
+    education: {date:"시기",title:"학교명",note:"전공 및 학적"},
+    activities: {category:"분야 (입력하면 프로젝트 목록에도 표시)",date:"시기",title:"경력 또는 활동명",note:"이력 요약",details:"활동 상세 페이지 본문",image:"수료증 또는 활동 이미지",alt:"이미지 설명",caption:"이미지 제목"}
+  };
+  for (const section of ["education","activities","projects"]) {
+    schema[section].milestone = "첫 화면 연표 문구 (비우면 제외)";
+  }
+  const long = ["headline","about","summary","details","note"];
+  const imageFields = ["image","detailImage","certificateImage","images"];
+  let data = structuredClone(seed);
+  let baseline = null;
+  let dirty = false;
+  let pendingFiles = 0;
+  let publishedSha = published?.sha;
+  let draftSha = publishedSha;
+  function normalize(value) {
+    if (!value?.profile || !Array.isArray(value.projects) || !Array.isArray(value.activities)) throw Error("이 편집기에서 내려받은 JSON 백업을 선택해 주세요.");
+    const record = (item, section) => Object.fromEntries(Object.keys(schema[section]).map(field => [field, typeof item?.[field] === "string" ? item[field] : ""]));
+    const defaults = new Map([...seed.education,...seed.activities,...seed.projects].map(item => [item.title,item]));
+    const ids = new Set();
+    function withMilestone(item, section) {
+      const entry = record(item, section);
+      const original = defaults.get(entry.title);
+      if (item?.milestone === undefined) entry.milestone = original?.milestone || "";
+      if (section !== "education") {
+        const id = item?.id || original?.id;
+        entry.id = typeof id === "string" && /^[a-z0-9-]+$/.test(id) && !ids.has(id) ? id : crypto.randomUUID();
+        ids.add(entry.id);
+        if (item?.details === undefined) entry.details = original?.details || "";
+      }
+      return entry;
+    }
+    const education = (value.education ?? []).map(item => withMilestone(item, "education"));
+    const activities = [];
+    for (const item of value.activities) {
+      const entry = withMilestone(item, "activities");
+      const original = seed.activities.find(activity => activity.id === entry.id);
+      if (!(value.version >= 11) && entry.id === "mentoring" && entry.date === "2026") entry.date = original.date;
+      if (!(value.version >= 10) && (
+        (entry.id === "packaging" && entry.milestone === "반도체 후공정 부트캠프 수료") ||
+        (entry.id === "ai-workshop" && entry.milestone === "반도체공학회 SW 워크숍")
+      )) entry.milestone = "";
+      for (const field of ["image","alt","caption"]) {
+        if (item[field] === undefined) entry[field] = original?.[field] || "";
+      }
+      if (item?.category === undefined || (item.category && !(value.version >= 5) && ["기획 · 커뮤니케이션","전공 · 학술"].includes(item.category))) {
+        entry.category = seed.activities.find(activity => activity.title === entry.title)?.category || entry.category;
+      }
+      const legacySchool = !value.education && (seed.education.some(school => school.title === entry.title)
+        || /입학|졸업|재학|편입|휴학/.test(entry.note) && /학교|대학|과학기술원/.test(entry.title));
+      if (legacySchool) education.push(entry);
+      else activities.push(entry);
+    }
+    const projects = [...value.projects];
+    if (!(value.version >= 6)) {
+      for (const original of seed.projects.filter(item => ["onne","huntopia"].includes(item.id))) {
+        if (!projects.some(item => item.id === original.id || item.title === original.title)) projects.push(original);
+      }
+    }
+    if (!(value.version >= 10)) {
+      const projectId = item => item?.id || defaults.get(item?.title)?.id;
+      const onne = projects.findIndex(item => projectId(item) === "onne");
+      if (onne >= 0 && projectId(projects[onne + 1]) === "huntopia") {
+        const [huntopia] = projects.splice(onne + 1, 1);
+        projects.splice(onne, 0, huntopia);
+      }
+    }
+    const profile = record(value.profile, "profile");
+    const headline = profile.headline.trim();
+    if ((!(value.version >= 12) && !headline) ||
+        (!(value.version >= 10) && headline === "AI 서비스 기획과\nXR 사용자 경험 설계")) {
+      profile.headline = seed.profile.headline;
+    }
+    for (const field of ["image","blog","email"]) {
+      if (!(value.version >= 8) && !profile[field]) profile[field] = seed.profile[field];
+    }
+    return {
+      profile,
+      projects: projects.map(item => {
+        const project = withMilestone(item, "projects");
+        const original = seed.projects.find(entry => entry.id === project.id);
+        for (const field of ["detailImage","detailAlt","certificateImage"]) {
+          if (item[field] === undefined) project[field] = original?.[field] || "";
+        }
+        if (!(value.version >= 7) && project.id === "gadurisem" && !project.link) {
+          project.link = original.link;
+          project.label = original.label;
+        }
+        const legacyPosts = Array.isArray(item.postImages) && (item.postImages.length || project.id === "onne")
+          ? [{images:item.postImages,publishedOn:item.publishedOn ?? original?.posts?.[0]?.publishedOn}]
+          : original?.posts || [];
+        project.posts = (Array.isArray(item.posts) ? item.posts : legacyPosts).map(post => ({
+          title:typeof post?.title === "string" ? post.title : "",
+          summary:typeof post?.summary === "string" ? post.summary : "",
+          publishedOn:typeof post?.publishedOn === "string" ? post.publishedOn : "",
+          link:typeof post?.link === "string" ? post.link : "",
+          images:Array.isArray(post?.images) ? post.images.filter(image=>typeof image === "string") : []
+        }));
+        if (!(value.version >= 8) && project.id === "onne" && !project.link) {
+          project.link = original.link;
+          project.label = original.label;
+        }
+        if (!(value.version >= 5) && ["XR · 교육","AI · 해커톤","리더십 · 행사","SNS · 콘텐츠","AI · XR","기획 · 커뮤니케이션"].includes(project.category)) {
+          project.category = seed.projects.find(original => original.title === project.title)?.category || project.category;
+        }
+        if (!(value.version >= 6) && project.id === "jjunoo" && project.category === "예술") project.category = "기획,커뮤니케이션";
+        if (!(value.version >= 10) && project.id === "jjunoo" && project.year === "2026") project.year = original.year;
+        return project;
+      }),
+      education, activities
+    };
+  }
+  try {
+    baseline = localStorage.getItem(key);
+    if (baseline) {
+      const saved = JSON.parse(baseline);
+      data = normalize(saved);
+      if (publisher) {
+        draftSha = saved.baseSha;
+        if (draftSha !== publishedSha) say("공개본이 바뀌었습니다. 이 임시본을 JSON으로 백업한 뒤 최신 공개본을 열어 주세요.");
+      }
+      if (!saved.version) {
+        data.projects = data.projects.filter(item => item.title !== "정전분무 안정성 분석");
+      }
+    }
+  } catch { say("브라우저에 저장된 내용을 열 수 없습니다. JSON 백업을 가져올 수 있습니다."); }
+  let stopCarousel;
+  function renderPreview() {
+    stopCarousel?.();
+    preview.innerHTML = api.content(data);
+    stopCarousel = api.startCarousel(preview);
+  }
+  function change() {
+    dirty = true;
+    say("저장할 변경이 있습니다.");
+    renderPreview();
+  }
+  function group(section, record, index = 0) {
+    const controls = Object.entries(schema[section]).map(([field,label]) => {
+      const value = api.escape(record[field]);
+      const bind = `data-field="${field}"`;
+      if (field === "category") return `<label>${label}<input list="categories" value="${value}" ${bind}></label>`;
+      if (imageFields.includes(field)) {
+        const thumbnail = api.picture({image:record[field],alt:label}).replace("<img ",'<img class="thumb" ');
+        return `<div><label>${label}<input type="file" accept="image/png,image/jpeg,image/webp" ${bind}>${thumbnail}</label>
+          ${value ? `<button type="button" class="micro" data-action="image" data-image-field="${field}">이미지 지우기</button>` : ""}</div>`;
+      }
+      const control = long.includes(field) ? `<textarea ${bind}>${value}</textarea>` : `<input value="${value}" ${bind}>`;
+      return `<label class="${long.includes(field) ? "wide" : ""}">${label}${control}</label>`;
+    }).join("");
+    const actions = section === "profile" ? "" : `<div class="toolbar">
+      <button type="button" class="micro" data-action="up" ${index === 0 ? "disabled" : ""}>위로</button>
+      <button type="button" class="micro" data-action="down" ${index === data[section].length - 1 ? "disabled" : ""}>아래로</button>
+      <button type="button" class="micro" data-action="delete">삭제</button></div>`;
+    const posts = section === "projects" ? `<div class="post-fields">
+      ${(record.posts || []).map((post,postIndex)=>`<fieldset data-post-index="${postIndex}">
+        <legend>${api.escape(post.title || "카드뉴스 게시물")}</legend>
+        <div class="form-grid">
+          <label>게시물 제목<input data-field="title" value="${api.escape(post.title)}"></label>
+          <label>게시일<input type="date" data-field="publishedOn" value="${api.escape(post.publishedOn)}"></label>
+          <label class="wide">게시물 설명<textarea data-field="summary">${api.escape(post.summary)}</textarea></label>
+          <label class="wide">게시물 링크<input data-field="link" value="${api.escape(post.link)}"></label>
+          <label class="wide">카드뉴스 이미지 (여러 장 선택)<input type="file" accept="image/png,image/jpeg,image/webp" multiple data-field="images"></label>
+        </div>
+        <div class="toolbar">
+          <small>${post.images.length}장</small>
+          ${post.images.length ? '<button type="button" class="micro" data-action="image" data-image-field="images">이미지 지우기</button>' : ""}
+          <button type="button" class="micro" data-action="post-delete">게시물 삭제</button>
+        </div>
+      </fieldset>`).join("")}
+      <button type="button" class="micro" data-action="post-add">+ 카드뉴스 게시물 추가</button>
+    </div>` : "";
+    return `<fieldset data-section="${section}" data-index="${index}"><legend>${section === "profile" ? "프로필" : api.escape(record.title || "새 항목")}</legend><div class="form-grid">${controls}</div>${posts}${actions}</fieldset>`;
+  }
+  function renderForm() {
+    const opened = new Set([...form.querySelectorAll("details[open]")].map(item=>item.dataset.list));
+    const categories = new Set([...api.fields, ...[...data.projects, ...data.activities].map(item => item.category?.trim()).filter(Boolean)]);
+    const options = Array.from(categories, name => `<option value="${api.escape(name)}"></option>`).join("");
+    form.innerHTML = `<datalist id="categories">${options}</datalist>` + group("profile",data.profile) + [["projects","프로젝트"],["education","학력"],["activities","경력 및 활동"]].map(([section,title])=>`
+      <details data-list="${section}" ${opened.has(section) ? "open" : ""}><summary>${title} (${data[section].length})</summary>
+        ${data[section].map((item,index)=>group(section,item,index)).join("")}
+        <button type="button" class="button secondary" data-add="${section}">+ ${title} 추가</button>
+      </details>`).join("");
+  }
+  function locate(element) {
+    const {section,index} = element.closest("fieldset[data-section]").dataset;
+    const item = section === "profile" ? data.profile : data[section][index];
+    const postIndex = element.closest("[data-post-index]")?.dataset.postIndex;
+    return {section,index:Number(index),item,postIndex,record:postIndex === undefined ? item : item.posts[postIndex]};
+  }
+  form.oninput = ({target}) => {
+    const field = target.dataset.field;
+    if (!field || imageFields.includes(field)) return;
+    const {record} = locate(target);
+    record[field] = target.value;
+    if (field === "title") target.closest("fieldset").querySelector("legend").textContent = target.value || "새 항목";
+    change();
+  };
+  async function encodeImage(file) {
+    if (!["image/jpeg","image/png","image/webp"].includes(file.type) || file.size > 25 * 1024 * 1024) throw Error("25MB 이하의 JPG, PNG 또는 WebP를 선택해 주세요.");
+    const graphic = await createImageBitmap(file);
+    const scale = Math.min(1,1280 / Math.max(graphic.width,graphic.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1,Math.round(graphic.width * scale));
+    canvas.height = Math.max(1,Math.round(graphic.height * scale));
+    canvas.getContext("2d").drawImage(graphic,0,0,canvas.width,canvas.height);
+    graphic.close();
+    return canvas.toDataURL("image/webp",.83);
+  }
+  form.onchange = async ({target}) => {
+    const field = target.dataset.field;
+    if (!imageFields.includes(field) || !target.files.length) return;
+    const {section,item,postIndex,record} = locate(target);
+    pendingFiles++;
+    try {
+      const images = [];
+      for (const file of Array.from(target.files)) images.push(await encodeImage(file));
+      if (section === "profile" ? data.profile !== item : !data[section].includes(item)) return;
+      if (postIndex !== undefined && !item.posts.includes(record)) return;
+      record[field] = field === "images" ? images : images[0];
+      change();
+      renderForm();
+    } catch (problem) { say(problem.message); target.value = ""; }
+    finally { pendingFiles--; }
+  };
+  form.onclick = ({target}) => {
+    const button = target.closest("button");
+    if (!button) return;
+    const {add,action} = button.dataset;
+    let focus;
+    if (add) {
+      data[add].push(Object.fromEntries(Object.keys(schema[add]).map(field=>[field,""])));
+      if (add !== "education") data[add].at(-1).id = crypto.randomUUID();
+      focus = `fieldset[data-section="${add}"]:last-of-type input`;
+    } else {
+      const {section,index,item,postIndex,record} = locate(button);
+      const itemSelector = `[data-section="${section}"][data-index="${index}"]`;
+      if (action === "delete") {
+        if (!confirm(`‘${record.title || "새 항목"}’ 항목을 삭제할까요?`)) return;
+        data[section].splice(index,1);
+        focus = `[data-add="${section}"]`;
+      } else if (action === "post-add") {
+        item.posts ??= [];
+        item.posts.push({title:"",summary:"",publishedOn:"",link:"",images:[]});
+        focus = `${itemSelector} [data-post-index="${item.posts.length-1}"] input`;
+      } else if (action === "post-delete") {
+        if (!confirm(`‘${record.title || "카드뉴스 게시물"}’ 항목을 삭제할까요?`)) return;
+        item.posts.splice(Number(postIndex),1);
+        focus = `${itemSelector} [data-action="post-add"]`;
+      } else if (action === "image") {
+        const field = button.dataset.imageField;
+        record[field] = field === "images" ? [] : "";
+        const parent = postIndex === undefined ? itemSelector : `${itemSelector} [data-post-index="${postIndex}"]`;
+        focus = `${parent} [data-field="${field}"]`;
+      } else {
+        const next = index + (action === "up" ? -1 : 1);
+        [data[section][index],data[section][next]] = [data[section][next],data[section][index]];
+        focus = `[data-section="${section}"][data-index="${next}"] input`;
+      }
+    }
+    change();
+    renderForm();
+    form.querySelector(focus)?.focus();
+  };
+  function check() {
+    if (pendingFiles) throw Error("파일을 불러오는 중입니다. 잠시 뒤 다시 시도해 주세요.");
+    if (!data.profile.name.trim()) throw Error("이름을 입력해 주세요.");
+    if ([...data.projects,...data.education,...data.activities].some(item=>!item.title.trim())) throw Error("새 항목에 제목을 입력하거나 빈 항목을 삭제해 주세요.");
+  }
+  function download(filename, content, type) {
+    const url = URL.createObjectURL(new Blob([content],{type}));
+    Object.assign(document.createElement("a"),{href:url,download:filename}).click();
+    setTimeout(()=>URL.revokeObjectURL(url),10_000);
+  }
+  function saveDraft() {
+    if (localStorage.getItem(key) !== baseline) throw Error("다른 탭에 저장된 내용이 있습니다. 편집 내용을 JSON으로 백업한 뒤 편집기를 다시 열어 주세요.");
+    const next = JSON.stringify({...data, version:api.version, baseSha:draftSha});
+    localStorage.setItem(key,next);
+    baseline = next;
+  }
+  document.querySelector("#save").onclick = () => {
+    try {
+      check();
+      saveDraft();
+      dirty = false;
+      say("이 브라우저에 저장했습니다.");
+    } catch (problem) {
+      say(["SecurityError","QuotaExceededError"].includes(problem.name) ? "브라우저에 저장할 수 없습니다. 현재 편집 내용을 JSON으로 백업해 주세요." : problem.message);
+    }
+  };
+  document.querySelector("#export").onclick = () => {
+    try {
+      check();
+      download("index.html",api.page(data,css,buildId),"text/html;charset=utf-8");
+      say("공개용 index.html을 내려받았습니다.");
+    } catch (problem) { say(problem.message); }
+  };
+  document.querySelector("#backup").onclick = () => {
+    download("junho-portfolio-backup.json",JSON.stringify({...data, version:api.version},null,2),"application/json");
+    dirty = false;
+    say("편집 내용을 JSON으로 백업했습니다.");
+  };
+  const importFile = document.querySelector("#import-file");
+  document.querySelector("#import").onclick = () => importFile.click();
+  importFile.onchange = async () => {
+    pendingFiles++;
+    try {
+      const file = importFile.files[0];
+      if (!file) return;
+      if (file.size > 30 * 1024 * 1024) throw Error("30MB 이하의 백업을 선택해 주세요.");
+      const result = normalize(JSON.parse(await file.text()));
+      if (dirty && !confirm("현재 편집 중인 내용을 백업 파일로 바꿀까요?")) return;
+      data = result;
+      draftSha = publishedSha;
+      renderForm();
+      change();
+      say("백업을 불러왔습니다. 브라우저에 저장하거나 공개용 HTML을 내려받을 수 있습니다.");
+    } catch (problem) { say(problem instanceof SyntaxError ? "읽을 수 없는 JSON 파일입니다." : problem.message); }
+    finally { pendingFiles--; importFile.value = ""; }
+  };
+  if (publisher) {
+    const tokenInput = document.querySelector("#publish-token");
+    let sessionToken = "";
+    document.querySelector("#publish").onclick = async () => {
+      try {
+        check();
+        if (draftSha !== publishedSha) throw Error("공개본이 바뀌었습니다. 임시본을 백업한 뒤 최신 공개본을 열어 주세요.");
+      } catch (problem) { say(problem.message); return; }
+      const token = tokenInput.value.trim() || sessionToken;
+      if (!token) { tokenInput.focus(); say("GitHub 게시 토큰을 입력해 주세요."); return; }
+      tokenInput.value = "";
+      controls.inert = true;
+      say("GitHub에 게시 중입니다…");
+      let sha;
+      try {
+        sha = await publisher.publish(api.page(data,css,publisher.buildId),draftSha,token);
+        sessionToken = token;
+        tokenInput.placeholder = "이 탭에 연결됨";
+        publishedSha = draftSha = sha;
+        dirty = false;
+        try { saveDraft(); } catch { /* The published version was saved to GitHub. */ }
+      } catch (problem) {
+        sessionToken = "";
+        tokenInput.placeholder = "";
+        say(problem.name === "TimeoutError" || problem instanceof TypeError
+          ? "GitHub 응답을 확인할 수 없습니다. 공개 사이트를 확인한 뒤 다시 시도해 주세요." : problem.message);
+        return;
+      } finally { controls.inert = false; }
+      const pending = "GitHub에 저장했습니다. 공개 사이트에 반영되는 중입니다…";
+      say(pending);
+      const visible = await publisher.waitForPublish(sha);
+      if (publishedSha === sha && status.textContent === pending) {
+        say(visible ? "공개 사이트에 반영됐습니다." : "GitHub에 저장했습니다. 공개 사이트는 배포가 끝나면 갱신됩니다.");
+      }
+    };
+    document.querySelector("#reload-published").onclick = () => {
+      if ((baseline || dirty) && !confirm("이 브라우저의 임시본을 지우고 최신 공개본을 열까요?")) return;
+      try {
+        if (localStorage.getItem(key) !== baseline) throw Error("다른 탭에 저장된 내용이 있습니다. 이 탭을 새로고침해 주세요.");
+        localStorage.removeItem(key);
+        dirty = false;
+        location.reload();
+      } catch (problem) { say(problem.message); }
+    };
+    if (!status.textContent || status.textContent === "공개 포트폴리오를 불러오는 중입니다…") say("");
+  }
+  toggle.onclick = () => {
+    panel.hidden = !panel.hidden;
+    toggle.setAttribute("aria-expanded",String(!panel.hidden));
+    toggle.textContent = panel.hidden ? "편집하기" : "편집창 접기";
+    if (!panel.hidden) document.querySelector("#editor-heading").focus();
+  };
+  addEventListener("beforeunload",event=>{
+    if (dirty) {
+      event.preventDefault();
+      event.returnValue = "";
+    }
+  });
+  renderForm();
+  renderPreview();
+  controls.inert = false;
+}
+
+function portfolioPublisher(buildId) {
+  const live = new URL("../", location.href);
+  const owner = "jeonyuho";
+  const github = "https://api.github.com";
+  const file = `${github}/repos/${owner}/${owner}.github.io/contents/index.html`;
+
+  async function readFile() {
+    const response = await fetch(live, {cache:"no-store", signal:AbortSignal.timeout(12000)});
+    if (!response.ok) throw Error("공개 포트폴리오를 불러올 수 없습니다.");
+    const bytes = await response.arrayBuffer();
+    const gitBlob = await new Blob([`blob ${bytes.byteLength}\0`,bytes]).arrayBuffer();
+    const digest = new Uint8Array(await crypto.subtle.digest("SHA-1",gitBlob));
+    const sha = Array.from(digest, byte => byte.toString(16).padStart(2,"0")).join("");
+    return {bytes,sha};
+  }
+
+  async function read(api) {
+    const {bytes,sha} = await readFile();
+    const html = new TextDecoder().decode(bytes);
+    return {data:api.readSnapshot(html,buildId),sha};
+  }
+
+  async function publish(html, sha, token) {
+    if (!/^github_pat_[a-zA-Z0-9_]+$/.test(token)) throw Error("GitHub의 Fine-grained 토큰을 입력해 주세요.");
+    const headers = {Accept:"application/vnd.github+json",Authorization:`Bearer ${token}`};
+    const identity = await fetch(`${github}/user`, {headers,redirect:"error",signal:AbortSignal.timeout(12000)});
+    if (!identity.ok) throw Error("GitHub에서 토큰을 확인할 수 없습니다. 토큰과 만료일을 확인해 주세요.");
+    if ((await identity.json()).login !== owner) throw Error("jeonyuho 계정으로 발급한 토큰을 사용해 주세요.");
+    const bytes = new TextEncoder().encode(html);
+    let binary = "";
+    for (let start = 0; start < bytes.length; start += 0x8000) {
+      binary += String.fromCharCode(...bytes.subarray(start,start + 0x8000));
+    }
+    const response = await fetch(file, {
+      method:"PUT",
+      headers:{...headers,"Content-Type":"application/json"},
+      redirect:"error",
+      signal:AbortSignal.timeout(45000),
+      body:JSON.stringify({message:"Update portfolio from web editor",content:btoa(binary),sha,branch:"main"})
+    });
+    if (response.status === 409) throw Error("공개본이 먼저 수정되었습니다. 임시본을 백업한 뒤 최신 공개본을 열어 주세요.");
+    if ([401,403,404].includes(response.status)) throw Error("이 토큰으로 게시할 수 없습니다. jeonyuho.github.io 저장소의 Contents 읽기 및 쓰기 권한을 확인해 주세요.");
+    if (!response.ok) throw Error(`GitHub에 게시하지 못했습니다 (${response.status}).`);
+    const result = await response.json();
+    return result.content.sha;
+  }
+
+  async function waitForPublish(expected) {
+    for (let attempt = 0; attempt < 12; attempt++) {
+      await new Promise(resolve => setTimeout(resolve,5000));
+      try {
+        if ((await readFile()).sha === expected) return true;
+      } catch { /* Retry while the deployment is still pending. */ }
+    }
+    return false;
+  }
+
+  return {buildId,read,publish,waitForPublish};
+}
+
+portfolioEditor(portfolioPublisher("b8367f69b7f9f9a3f7cc0e496c7934c292df89075306dfbc50fc84adf8eb12bf"));</script>
+</body>
+</html>
